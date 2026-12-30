@@ -45,7 +45,7 @@
 
     <section class="notice" aria-label="First production release transition">
       <div class="notice-symbol" aria-hidden="true">!</div>
-      <div><h2>Installing over an older test build?</h2><p>This is the first production-signed release. Android cannot install it over a debug-signed build. Uninstall the test build first; this can erase its local settings and history. Then install the new APK and set your device password, forwarding destination, permissions, and consent again.</p></div>
+      <div><h2>Installing over an older debug build?</h2><p>Android cannot install a production-signed APK over a debug-signed test build. Uninstall only the debug build first; this can erase its local settings and history. Existing production-signed releases can update in place. After a fresh install, set your device password, forwarding destination, permissions, and consent again.</p></div>
     </section>
 
     <section class="downloads section" id="downloads">
@@ -68,7 +68,7 @@
       <div class="step-grid">
         <article class="step"><span class="step-number">01</span><h3>Download</h3><p>Choose the APK that matches the app you want to install.</p></article>
         <article class="step"><span class="step-number">02</span><h3>Review permissions</h3><p>Android will ask you to allow installation. Review each app permission in setup.</p></article>
-        <article class="step"><span class="step-number">03</span><h3>Keep it current</h3><p>In the main app, add the HTTPS update-feed URL provided by the app owner to check for releases.</p></article>
+        <article class="step"><span class="step-number">03</span><h3>Keep it current</h3><p>The main app checks the official HTTPS update feed automatically. <a href="https://samaragneev.github.io/smsfwd-hub/update.json">View the update feed</a>.</p></article>
       </div>
     </section>
 
