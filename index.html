@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7fb">
-  <meta name="description" content="Smart SMS Forwarder release information.">
-  <title>Smart SMS Forwarder | Release information</title>
+  <meta name="description" content="Download the latest Smart SMS Forwarder and Utility Key Android apps.">
+  <title>Smart SMS Forwarder | Downloads</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -14,39 +15,72 @@
       <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
       <span>SMART<span class="brand-muted">SMS</span></span>
     </a>
+    <a class="top-link" href="#downloads">Downloads <span aria-hidden="true">↗</span></a>
   </header>
 
   <main>
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> SMART SMS FORWARDER</p>
-        <h1>Release<br><span>information.</span></h1>
-        <p class="hero-intro">This page is online, but app downloads are not currently published.</p>
-        <p class="hero-note">No APK files or app update feeds are hosted here.</p>
+        <p class="eyebrow"><span class="status-dot"></span> ANDROID · OFFICIAL DOWNLOADS</p>
+        <h1>Your messages.<br><span>Connected, thoughtfully.</span></h1>
+        <p class="hero-intro">A simple, transparent way to keep your own devices in sync. Get the latest app builds and setup guidance in one place.</p>
+        <a class="button button-primary" href="#downloads">Explore the apps <span aria-hidden="true">↓</span></a>
+        <p class="hero-note">For use on devices you own or are authorized to manage.</p>
       </div>
-      <div class="hero-art">
-        <div class="notice">
-          <div class="notice-symbol" aria-hidden="true">i</div>
-          <div>
-            <h2>Downloads unavailable</h2>
-            <p>App packages will only be published after the release has been reviewed and prepared. Check back with the app owner for updates.</p>
-          </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="phone-card">
+          <div class="phone-notch"></div>
+          <div class="phone-heading"><span class="mini-mark">S</span><span>Message relay</span><span class="online">●</span></div>
+          <div class="message message-out">Your devices, in sync.<span>Just now</span></div>
+          <div class="message message-in">Everything is set up.<span>Delivered</span></div>
+          <div class="phone-footer"><span></span><span></span><span></span></div>
         </div>
+        <div class="floating-chip chip-version"><span class="chip-icon">✓</span><span><b>Built for Android</b><small>Simple setup</small></span></div>
+        <div class="floating-chip chip-secure"><span class="secure-icon">↗</span><span><b>Your control</b><small>Permission-led</small></span></div>
+      </div>
+    </section>
+
+    <section class="notice" aria-label="First production release transition">
+      <div class="notice-symbol" aria-hidden="true">!</div>
+      <div><h2>Installing over an older test build?</h2><p>This is the first production-signed release. Android cannot install it over a debug-signed build. Uninstall the test build first; this can erase its local settings and history. Then install the new APK and set your device password, forwarding destination, permissions, and consent again.</p></div>
+    </section>
+
+    <section class="downloads section" id="downloads">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE APP SUITE</p>
+          <h2>Choose your download</h2>
+        </div>
+        <p class="section-subtitle">Both apps are listed separately. Check the version and install notes before updating.</p>
+      </div>
+      <p class="release-status" id="release-status" role="status">Loading current release details…</p>
+      <div class="app-grid" id="app-grid" aria-live="polite"></div>
+      <noscript><p class="release-status">Enable JavaScript to load current version and download details.</p></noscript>
+    </section>
+
+    <section class="steps section">
+      <div class="section-heading">
+        <div><p class="eyebrow">GETTING STARTED</p><h2>Up and running in a few steps</h2></div>
+      </div>
+      <div class="step-grid">
+        <article class="step"><span class="step-number">01</span><h3>Download</h3><p>Choose the APK that matches the app you want to install.</p></article>
+        <article class="step"><span class="step-number">02</span><h3>Review permissions</h3><p>Android will ask you to allow installation. Review each app permission in setup.</p></article>
+        <article class="step"><span class="step-number">03</span><h3>Keep it current</h3><p>In the main app, add the HTTPS update-feed URL provided by the app owner to check for releases.</p></article>
       </div>
     </section>
 
     <section class="notice">
-      <div class="notice-symbol" aria-hidden="true">!</div>
-      <div>
-        <h2>Install only trusted releases</h2>
-        <p>Only install apps on devices you own or are authorized to manage. Review permissions carefully and enable message forwarding only when you intend to.</p>
-      </div>
+      <div class="notice-symbol" aria-hidden="true">i</div>
+      <div><h2>Updates stay in your hands</h2><p>The app can check its HTTPS feed and notify you when a newer version is available. Android always asks you to confirm installation. Only install APKs from a source you trust, and enable forwarding only on a device you own or are authorized to manage.</p></div>
     </section>
   </main>
 
   <footer class="footer">
     <a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>SMART<span class="brand-muted">SMS</span></span></a>
-    <p>Release information</p>
+    <p>Designed for clarity. Built for your control.</p>
+    <span class="footer-small">Android APK downloads</span>
   </footer>
 </body>
 </html>
