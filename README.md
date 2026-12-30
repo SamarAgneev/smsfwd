@@ -1,9 +1,58 @@
-# Smart SMS Forwarder releases
+# Smart SMS Forwarder download site
 
-Official GitHub Pages site for the Smart SMS Forwarder Android app and Utility Key companion.
+The site is static and has no third-party runtime dependencies. It displays the Main app APK version from `releases.json`; the Android app update checker consumes the separate `update.json`.
 
-- Downloads and release notes: <https://samaragneev.github.io/smsfwd/>
-- Main app update feed: <https://samaragneev.github.io/smsfwd/update.json>
-- GitHub repository: <https://github.com/SamarAgneev/smsfwd>
+## Existing public site
 
-Signed APKs are published from the `main` branch. The release feed is HTTPS-only, and Android always asks the device owner to confirm an APK installation.
+The download page is hosted on GitHub Pages at `https://samaragneev.github.io/smsfwd/`. Its configured source is the public repository `SamarAgneev/smsfwd`, cloned under `website\site-only`.
+
+For this Pages URL, release generation uses `https://samaragneev.github.io/smsfwd` as its base URL so generated APK and feed links include the repository path. The publisher validates and pushes the signed bundle to the `main` branch; GitHub Pages then serves the public site.
+
+The previous Pages URL aliases `https://samaragneev.github.io/smsfwd-hub/` and `https://samaragneev.github.io/smart-sms-forwarder-site/` were removed so only the canonical `smsfwd` repository remains. GitHub Pages does not automatically redirect project-site URLs when a repository is renamed. DU-1.3.6 migrates either saved URL after installation; existing DU-1.3.5 and earlier installs must download DU-1.3.6 manually from the current site once. Production-signed installs can update in place.
+
+## Create a local preview
+
+Run `.\website\Build-LocalPreview.ps1` to build both debug APKs and copy them with the site into `website\local-preview`. To serve that folder on the same PC, run:
+
+```powershell
+python -m http.server 8765 --bind 127.0.0.1 --directory .\website\local-preview
+```
+
+Then open `http://127.0.0.1:8765`. This is a local debug preview only. The Main app requires HTTPS for its update feed, so this localhost page does not configure or test in-app update delivery.
+
+## Prepare a signed release bundle
+
+Run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\website\New-LocalReleaseKeystore.ps1` once to create a private production keystore outside the project. It generates a strong random password and stores a DPAPI-encrypted copy for this Windows user under `%LOCALAPPDATA%\SmartSmsForwarderRelease`. Use `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\website\Export-LocalReleasePassword.ps1` in a local PowerShell window to save a recovery copy in your password manager. Back up the keystore and its password; losing either can make future app updates impossible. Use the **same signing keystore** for every Main and Utility Key release.
+
+Increment `versionCode` and update `versionName` in both module Gradle files for each release. Then run:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\website\Build-ReleaseSite.ps1 -BaseUrl 'https://samaragneev.github.io/smsfwd' -Notes 'Release notes here'
+```
+
+The bypass applies only to this PowerShell process and does not change the machine execution policy. If signing values are not already set in the process, the script prompts for the keystore path and alias and reads both passwords without echoing them. It temporarily passes those values to Gradle, then clears the prompted environment values.
+
+The script runs the unit tests, builds the signed Main APK and the Utility Key app (which embeds the matching Main APK), and stages a website bundle under `website\dist`. Only the Main app is listed or distributed on the website. It creates:
+
+- `index.html`, `styles.css`, and `app.js` for the one-page download site
+- `releases.json` for the Main app download card
+- `update.json` in the exact format expected by the Main app's update checker
+- The version-named Main APK in `downloads`
+
+The build script does not upload files. For this configured GitHub Pages site, publish the signed bundle with:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\website\Release-And-Publish.ps1
+```
+
+The release script securely prompts for any missing keystore details, builds/tests both signed APKs, and stages `website\dist`. The publisher validates the Main release metadata, HTTPS APK URL, APK signature, and clean Pages worktree before removing old Utility Key downloads and committing the website, Main app icon, update feed, and Main APK to `main`. Then verify `https://samaragneev.github.io/smsfwd/update.json`. The Main app defaults to this feed; Android still requires the user to confirm installation.
+
+To build and inspect a signed bundle without publishing, add `-BuildOnly` to `Release-And-Publish.ps1`. The first production-signed installation replaces the prior debug-signed app; uninstalling the debug version may remove its local settings/history, so record anything needed first.
+
+## Important release limitations
+
+- The GitHub Pages site/repository is configured. Releases are published when you run the combined script; this is not an automatic build on every source change.
+- App-lock credentials are now set per device; the APK contains only the password-verification implementation, not a fixed app password.
+- No production keystore or signing secret is stored in this project.
+- The previous APKs are debug-signed. A production signing key will not update them in place; migrate/reinstall existing debug installations before receiving production-signed updates. Uninstalling can erase local app data; export or record anything important first.
+- Website and feed versions update when the release script is run and the resulting bundle is uploaded. Automatic remote deployment requires separately configuring a trusted host and release pipeline.

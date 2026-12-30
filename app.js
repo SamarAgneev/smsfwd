@@ -19,15 +19,15 @@ function makeMeta(label, value) {
   return item;
 }
 
-function makeCard(app, kind) {
+function makeCard(app) {
   const card = document.createElement("article");
   card.className = "app-card";
 
   const top = document.createElement("div");
   top.className = "app-card-top";
   const icon = document.createElement("img");
-  icon.className = `app-icon${kind === "key" ? " key" : ""}`;
-  icon.src = kind === "key" ? "assets/utility-key-icon.svg" : "assets/main-app-icon.svg";
+  icon.className = "app-icon";
+  icon.src = "assets/main-app-icon.svg";
   icon.alt = `${app.name} app icon`;
   const label = document.createElement("span");
   label.className = `latest-label${app.preview ? " preview" : ""}`;
@@ -64,22 +64,16 @@ async function loadReleases() {
     const response = await fetch(`releases.json?ts=${Date.now()}`, { cache: "no-store" });
     if (!response.ok) throw new Error(`Release feed returned HTTP ${response.status}`);
     const releases = await response.json();
-    const entries = [
-      { key: "main", description: "The SMS forwarding app. Review Android permissions and forwarding consent during setup." },
-      { key: "key", description: "The companion Utility Key app. Distributed and updated separately." }
-    ];
-    for (const entry of entries) {
-      const app = releases[entry.key];
-      if (!app || !app.name || !app.versionName || !Number.isInteger(app.versionCode) || !app.apkUrl) {
-        throw new Error("Release details are incomplete.");
-      }
-      const target = new URL(app.apkUrl, document.baseURI);
-      if (!["http:", "https:"].includes(target.protocol)) throw new Error("Download link must use HTTP or HTTPS.");
-      app.description = entry.description;
-      app.apkUrl = target.href;
-      app.preview = Boolean(releases.preview);
-      appGrid.append(makeCard(app, entry.key));
+    const app = releases.main;
+    if (!app || !app.name || !app.versionName || !Number.isInteger(app.versionCode) || !app.apkUrl) {
+      throw new Error("Release details are incomplete.");
     }
+    const target = new URL(app.apkUrl, document.baseURI);
+    if (!["http:", "https:"].includes(target.protocol)) throw new Error("Download link must use HTTP or HTTPS.");
+    app.description = "The SMS forwarding app. Review Android permissions and forwarding consent during setup.";
+    app.apkUrl = target.href;
+    app.preview = Boolean(releases.preview);
+    appGrid.append(makeCard(app));
     statusMessage.textContent = releases.preview
       ? "Local preview only · these debug APKs are not for public distribution."
       : `Release details refreshed${releases.generatedAt ? ` · ${new Date(releases.generatedAt).toLocaleDateString()}` : ""}.`;
