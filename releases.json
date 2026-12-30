@@ -1,17 +1,17 @@
 {
-    "generatedAt":  "2026-12-30T11:25:16.2900723Z",
+    "generatedAt":  "2026-12-30T11:43:17.0061132Z",
     "main":  {
                  "name":  "Smart SMS Forwarder",
-                 "versionName":  "DU-1.3.19",
-                 "versionCode":  1028,
-                 "apkUrl":  "downloads/main-DU-1.3.19.apk",
+                 "versionName":  "DU-1.3.20",
+                 "versionCode":  1029,
+                 "apkUrl":  "downloads/main-DU-1.3.20.apk",
                  "sizeBytes":  6871949
              },
     "key":  {
                 "name":  "Utility Key",
-                "versionName":  "UK-1.3.19",
-                "versionCode":  2028,
-                "apkUrl":  "downloads/key-UK-1.3.19.apk",
-                "sizeBytes":  7107697
+                "versionName":  "UK-1.3.20",
+                "versionCode":  2029,
+                "apkUrl":  "downloads/key-UK-1.3.20.apk",
+                "sizeBytes":  7108885
             }
 }
