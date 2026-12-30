@@ -1,6 +1,6 @@
 {
-    "versionCode":  1020,
-    "versionName":  "DU-1.3.11",
-    "apkUrl":  "https://samaragneev.github.io/smsfwd/downloads/main-DU-1.3.11.apk",
-    "notes":  "DU-1.3.11 and UK-1.3.11: persistent update notification without a Cancel action."
+    "versionCode":  1021,
+    "versionName":  "DU-1.3.12",
+    "apkUrl":  "https://samaragneev.github.io/smsfwd/downloads/main-DU-1.3.12.apk",
+    "notes":  "DU-1.3.12 and UK-1.3.12: test release for update notifications."
 }
