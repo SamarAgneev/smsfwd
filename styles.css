@@ -25,11 +25,7 @@ a { color: inherit; }
 .topbar { height: 82px; display: flex; align-items: center; justify-content: space-between; }
 .brand { display: inline-flex; gap: 11px; align-items: center; color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 850; letter-spacing: .11em; }
 .brand-muted { color: #78889a; font-weight: 650; }
-.brand-mark { width: 30px; height: 30px; display: inline-flex; gap: 3px; align-items: center; justify-content: center; border-radius: 10px; background: var(--ink); }
-.brand-mark span { width: 3px; border-radius: 4px; background: #d7f8eb; }
-.brand-mark span:nth-child(1) { height: 9px; }
-.brand-mark span:nth-child(2) { height: 16px; }
-.brand-mark span:nth-child(3) { height: 12px; }
+.brand-icon { display: block; width: 32px; height: 32px; border-radius: 9px; }
 .top-link { color: var(--muted); font-size: 13px; font-weight: 650; text-decoration: none; }
 .top-link span { padding-left: 5px; color: var(--blue); }
 .hero { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; min-height: 490px; align-items: center; padding: 40px 7.5% 55px; border: 1px solid #e8edf3; border-radius: 28px; overflow: hidden; background: linear-gradient(120deg, #fff 0%, #fff 45%, #edf4ff 100%); }
@@ -50,7 +46,7 @@ h1 span { color: var(--blue); }
 .phone-card { position: relative; z-index: 1; width: 225px; height: 305px; padding: 23px 17px 18px; border: 1px solid #e9edf3; border-radius: 29px; background: #fff; box-shadow: 0 24px 70px #29466b1c; transform: rotate(4deg); }
 .phone-notch { position: absolute; top: 9px; left: 50%; width: 43px; height: 4px; border-radius: 9px; background: #e8edf1; transform: translateX(-50%); }
 .phone-heading { display: flex; align-items: center; gap: 8px; margin: 12px 0 24px; color: #445267; font-size: 11px; font-weight: 700; }
-.mini-mark { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 7px; color: white; background: var(--blue); font-size: 11px; }
+.mini-mark { width: 22px; height: 22px; border-radius: 6px; }
 .online { margin-left: auto; color: #36ba89; font-size: 8px; }
 .message { width: 86%; margin: 11px 0; padding: 11px 12px 8px; border-radius: 13px 13px 13px 4px; background: #f0f4f8; color: #334256; font-size: 10px; line-height: 1.45; }
 .message span { display: block; margin-top: 5px; color: #91a0ad; font-size: 8px; }
@@ -79,8 +75,7 @@ h2 { margin: 0; font-size: clamp(27px, 3.2vw, 38px); line-height: 1.14; letter-s
 .app-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .app-card { position: relative; min-height: 232px; padding: 25px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
 .app-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.app-icon { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 13px; color: #fff; background: var(--ink); font-size: 15px; font-weight: 800; }
-.app-icon.key { color: #4a64cf; background: #edf1ff; }
+.app-icon { display: block; width: 48px; height: 48px; border-radius: 13px; }
 .latest-label { padding: 6px 9px; border-radius: 100px; color: #287c61; background: #e7f8f1; font-size: 9px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 .latest-label.preview { color: #8e6219; background: #fff3d9; }
 .app-card h3 { margin: 21px 0 5px; font-size: 18px; letter-spacing: -.025em; }
@@ -101,8 +96,10 @@ h2 { margin: 0; font-size: clamp(27px, 3.2vw, 38px); line-height: 1.14; letter-s
 .notice p { margin: 0; color: #627285; font-size: 11px; line-height: 1.75; }
 .footer { min-height: 83px; display: flex; align-items: center; gap: 19px; border-top: 1px solid #e4eaf0; }
 .footer-brand { font-size: 10px; }
-.footer-brand .brand-mark { width: 25px; height: 25px; border-radius: 8px; }
+.footer-brand .brand-icon { width: 25px; height: 25px; border-radius: 7px; }
 .footer p, .footer-small { color: #8a97a5; font-size: 10px; }
+.footer-source { color: #64748b; font-size: 10px; text-decoration: none; }
+.footer-source:hover { color: var(--blue); }
 .footer-small { margin-left: auto; }
 
 @media (max-width: 760px) {
@@ -122,6 +119,7 @@ h2 { margin: 0; font-size: clamp(27px, 3.2vw, 38px); line-height: 1.14; letter-s
   .notice { margin: 55px 0 60px; padding: 19px; }
   .footer { min-height: 78px; gap: 9px; flex-wrap: wrap; padding: 15px 0; }
   .footer p { flex: 1; text-align: right; }
+  .footer-source { margin-left: auto; }
   .footer-small { display: none; }
 }
 @media (max-width: 390px) {

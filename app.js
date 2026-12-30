@@ -25,10 +25,10 @@ function makeCard(app, kind) {
 
   const top = document.createElement("div");
   top.className = "app-card-top";
-  const icon = document.createElement("span");
+  const icon = document.createElement("img");
   icon.className = `app-icon${kind === "key" ? " key" : ""}`;
-  icon.setAttribute("aria-hidden", "true");
-  icon.textContent = kind === "key" ? "K" : "S";
+  icon.src = kind === "key" ? "assets/utility-key-icon.svg" : "assets/main-app-icon.svg";
+  icon.alt = `${app.name} app icon`;
   const label = document.createElement("span");
   label.className = `latest-label${app.preview ? " preview" : ""}`;
   label.textContent = app.preview ? "Local debug build" : "Current release";
