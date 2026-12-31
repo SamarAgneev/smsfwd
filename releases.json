@@ -1,10 +1,10 @@
 {
-    "generatedAt":  "2026-12-31T01:35:45.4289767Z",
+    "generatedAt":  "2026-12-31T03:31:32.3190265Z",
     "main":  {
                  "name":  "Smart SMS Forwarder",
-                 "versionName":  "DU-1.3.30",
-                 "versionCode":  1039,
-                 "apkUrl":  "downloads/main-DU-1.3.30.apk",
-                 "sizeBytes":  6904821
+                 "versionName":  "DU-1.3.31",
+                 "versionCode":  1040,
+                 "apkUrl":  "downloads/main-DU-1.3.31.apk",
+                 "sizeBytes":  7023477
              }
 }
