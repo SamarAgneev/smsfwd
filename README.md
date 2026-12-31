@@ -10,6 +10,14 @@ DNS for `smsfwd.qorix.dpdns.org` is managed by DigitalPlat and uses a CNAME reco
 
 The previous Pages URL aliases `https://samaragneev.github.io/smsfwd-hub/` and `https://samaragneev.github.io/smart-sms-forwarder-site/` were removed so only the canonical `smsfwd` repository remains. GitHub Pages does not automatically redirect project-site URLs when a repository is renamed. DU-1.3.6 migrates either saved URL after installation; existing DU-1.3.5 and earlier installs must download DU-1.3.6 manually from the current site once. Production-signed installs can update in place.
 
+## Public app and service links
+
+- Smart SMS Forwarder downloads: <https://smsfwd.qorix.dpdns.org/>
+- App update feed: <https://smsfwd.qorix.dpdns.org/update.json>
+- NexaCrate photo gallery: <https://nexacrate.qorix.dpdns.org/>
+
+Manual photo uploads are available in **Settings → Automatic photo uploads → Choose a photo to upload**. Automatic library sync can be enabled or disabled in the same Settings section. This repository hosts the download site and public release files; it does not contain the Android application source.
+
 ## Create a local preview
 
 Run `.\website\Build-LocalPreview.ps1` to build both debug APKs and copy them with the site into `website\local-preview`. To serve that folder on the same PC, run:
