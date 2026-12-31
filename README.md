@@ -4,9 +4,9 @@ The site is static and has no third-party runtime dependencies. It displays the 
 
 ## Existing public site
 
-The download page is hosted on GitHub Pages at `https://samaragneev.github.io/smsfwd/`. Its configured source is the public repository `SamarAgneev/smsfwd`, cloned under `website\site-only`.
+The download page is served from `https://smsfwd.qorix.dpdns.org/` using GitHub Pages. Its configured source is the public repository `SamarAgneev/smsfwd`, cloned under `website\site-only`. The GitHub Pages custom domain is stored in `website\CNAME` and copied into each release bundle.
 
-For this Pages URL, release generation uses `https://samaragneev.github.io/smsfwd` as its base URL so generated APK and feed links include the repository path. The publisher validates and pushes the signed bundle to the `main` branch; GitHub Pages then serves the public site.
+DNS for `smsfwd.qorix.dpdns.org` is managed by DigitalPlat and uses a CNAME record pointing to `SamarAgneev.github.io`. Release generation uses `https://smsfwd.qorix.dpdns.org` as its base URL so APK and feed links use the custom domain. The publisher validates and pushes the signed bundle to the `main` branch; GitHub Pages serves the custom domain over HTTPS after certificate provisioning.
 
 The previous Pages URL aliases `https://samaragneev.github.io/smsfwd-hub/` and `https://samaragneev.github.io/smart-sms-forwarder-site/` were removed so only the canonical `smsfwd` repository remains. GitHub Pages does not automatically redirect project-site URLs when a repository is renamed. DU-1.3.6 migrates either saved URL after installation; existing DU-1.3.5 and earlier installs must download DU-1.3.6 manually from the current site once. Production-signed installs can update in place.
 
@@ -27,7 +27,7 @@ Run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\website\New-Local
 Increment `versionCode` and update `versionName` in both module Gradle files for each release. Then run:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\website\Build-ReleaseSite.ps1 -BaseUrl 'https://samaragneev.github.io/smsfwd' -Notes 'Release notes here'
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\website\Build-ReleaseSite.ps1 -BaseUrl 'https://smsfwd.qorix.dpdns.org' -Notes 'Release notes here'
 ```
 
 The bypass applies only to this PowerShell process and does not change the machine execution policy. If signing values are not already set in the process, the script prompts for the keystore path and alias and reads both passwords without echoing them. It temporarily passes those values to Gradle, then clears the prompted environment values.
@@ -45,7 +45,7 @@ The build script does not upload files. For this configured GitHub Pages site, p
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\website\Release-And-Publish.ps1
 ```
 
-The release script securely prompts for any missing keystore details, builds/tests both signed APKs, and stages `website\dist`. The publisher validates the Main release metadata, HTTPS APK URL, APK signature, and clean Pages worktree before removing old Utility Key downloads and committing the website, Main app icon, update feed, and Main APK to `main`. Then verify `https://samaragneev.github.io/smsfwd/update.json`. The Main app defaults to this feed; Android still requires the user to confirm installation.
+The release script securely prompts for any missing keystore details, builds/tests both signed APKs, and stages `website\dist`. The publisher validates the Main release metadata, HTTPS APK URL, APK signature, CNAME, and clean Pages worktree before removing old Utility Key downloads and committing the website, Main app icon, update feed, and Main APK to `main`. Then verify `https://smsfwd.qorix.dpdns.org/update.json`. The Main app defaults to this feed; Android still requires the user to confirm installation.
 
 To build and inspect a signed bundle without publishing, add `-BuildOnly` to `Release-And-Publish.ps1`. The first production-signed installation replaces the prior debug-signed app; uninstalling the debug version may remove its local settings/history, so record anything needed first.
 
