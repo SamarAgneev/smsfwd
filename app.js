@@ -31,7 +31,7 @@ function makeCard(app) {
   icon.alt = `${app.name} app icon`;
   const label = document.createElement("span");
   label.className = `latest-label${app.preview ? " preview" : ""}`;
-  label.textContent = app.preview ? "Local debug build" : "Current release";
+  label.textContent = app.preview ? "Local debug build" : "Latest";
   top.append(icon, label);
 
   const title = document.createElement("h3");
@@ -70,16 +70,16 @@ async function loadReleases() {
     }
     const target = new URL(app.apkUrl, document.baseURI);
     if (!["http:", "https:"].includes(target.protocol)) throw new Error("Download link must use HTTP or HTTPS.");
-    app.description = "The SMS forwarding app. Review Android permissions and forwarding consent during setup.";
+    app.description = "SMS forwarding for Android.";
     app.apkUrl = target.href;
     app.preview = Boolean(releases.preview);
     appGrid.append(makeCard(app));
     statusMessage.textContent = releases.preview
-      ? "Local preview only · these debug APKs are not for public distribution."
-      : `Release details refreshed${releases.generatedAt ? ` · ${new Date(releases.generatedAt).toLocaleDateString()}` : ""}.`;
+      ? "Local preview only · debug APKs are not for public distribution."
+      : "Latest release ready.";
     statusMessage.dataset.state = releases.preview ? "preview" : "ready";
   } catch (error) {
-    statusMessage.textContent = "Release downloads are not available yet. The signed release package must be prepared before this page is deployed.";
+    statusMessage.textContent = "Latest release unavailable. Try again later.";
     statusMessage.dataset.state = "error";
     console.error("Could not load release details.", error);
   }

@@ -7,7 +7,7 @@
   <meta name="description" content="Download the latest Smart SMS Forwarder Android app.">
   <title>Smart SMS Forwarder | Downloads</title>
   <link rel="icon" type="image/svg+xml" href="assets/main-app-icon.svg">
-  <link rel="stylesheet" href="styles.css?v=20261231">
+  <link rel="stylesheet" href="styles.css?v=compact-20261231">
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -22,67 +22,45 @@
   <main>
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> ANDROID · OFFICIAL DOWNLOADS</p>
-        <h1>Your messages.<br><span>Connected, thoughtfully.</span></h1>
-        <p class="hero-intro">A simple, transparent way to keep your own devices in sync. Get the latest app builds and setup guidance in one place.</p>
-        <a class="button button-primary" href="#downloads">Download the app <span aria-hidden="true">↓</span></a>
-        <p class="hero-note">For use on devices you own or are authorized to manage.</p>
+        <p class="eyebrow"><span class="status-dot"></span> OFFICIAL ANDROID APP</p>
+        <h1>Smart SMS<br><span>Forwarder.</span></h1>
+        <p class="hero-intro">Simple SMS forwarding for Android.</p>
+        <a class="button button-primary" href="#downloads">Get the latest APK <span aria-hidden="true">↓</span></a>
+        <p class="hero-note">For devices you own or are authorized to manage.</p>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="orbit orbit-one"></div>
         <div class="orbit orbit-two"></div>
         <div class="phone-card">
           <div class="phone-notch"></div>
-          <div class="phone-heading"><img class="mini-mark" src="assets/main-app-icon.svg" alt=""><span>Message relay</span><span class="online">●</span></div>
-          <div class="message message-out">Your devices, in sync.<span>Just now</span></div>
-          <div class="message message-in">Everything is set up.<span>Delivered</span></div>
+          <div class="phone-heading"><img class="mini-mark" src="assets/main-app-icon.svg" alt=""><span class="mock-heading"></span><span class="online"></span></div>
+          <div class="message message-out"><span class="mock-line"></span></div>
+          <div class="message message-in"><span class="mock-line short"></span></div>
           <div class="phone-footer"><span></span><span></span><span></span></div>
         </div>
-        <div class="floating-chip chip-version"><span class="chip-icon">✓</span><span><b>Built for Android</b><small>Simple setup</small></span></div>
-        <div class="floating-chip chip-secure"><span class="secure-icon">↗</span><span><b>Your control</b><small>Permission-led</small></span></div>
       </div>
     </section>
 
     <section class="notice" aria-label="First production release transition">
       <div class="notice-symbol" aria-hidden="true">!</div>
-      <div><h2>Installing over an older debug build?</h2><p>Android cannot install a production-signed APK over a debug-signed test build. Uninstall only the debug build first; this can erase its local settings and history. Existing production-signed releases can update in place. After a fresh install, set your device password, forwarding destination, permissions, and consent again.</p></div>
+      <div><h2>Updating from a debug build?</h2><p>Production APKs cannot update debug-signed builds. Uninstall the debug build first; local settings and history may be erased. Production builds can update in place.</p></div>
     </section>
 
     <section class="downloads section" id="downloads">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">SMART SMS FORWARDER</p>
-          <h2>Download the Main app</h2>
+          <h2>Latest release</h2>
         </div>
-        <p class="section-subtitle">Check the version and install notes before updating.</p>
       </div>
-      <p class="release-status" id="release-status" role="status">Loading current release details…</p>
+      <p class="release-status" id="release-status" role="status">Loading…</p>
       <div class="app-grid" id="app-grid" aria-live="polite"></div>
-      <noscript><p class="release-status">Enable JavaScript to load current version and download details.</p></noscript>
-    </section>
-
-    <section class="steps section">
-      <div class="section-heading">
-        <div><p class="eyebrow">GETTING STARTED</p><h2>Up and running in a few steps</h2></div>
-      </div>
-      <div class="step-grid">
-        <article class="step"><span class="step-number">01</span><h3>Download</h3><p>Download the Smart SMS Forwarder APK.</p></article>
-        <article class="step"><span class="step-number">02</span><h3>Review permissions</h3><p>Android will ask you to allow installation. Review each app permission in setup.</p></article>
-        <article class="step"><span class="step-number">03</span><h3>Keep it current</h3><p>The main app checks the official HTTPS update feed automatically. <a href="https://smsfwd.qorix.dpdns.org/update.json">View the update feed</a>.</p></article>
-      </div>
-    </section>
-
-    <section class="notice">
-      <div class="notice-symbol" aria-hidden="true">i</div>
-      <div><h2>Updates stay in your hands</h2><p>The app can check its HTTPS feed and notify you when a newer version is available. Android always asks you to confirm installation. Only install APKs from a source you trust, and enable forwarding only on a device you own or are authorized to manage.</p></div>
+      <noscript><p class="release-status">JavaScript is required to load the latest release.</p></noscript>
     </section>
   </main>
 
   <footer class="footer">
     <a class="brand footer-brand" href="#"><img class="brand-icon" src="assets/main-app-icon.svg" alt=""><span>SMART<span class="brand-muted">SMS</span></span></a>
-    <p>Designed for clarity. Built for your control.</p>
     <a class="footer-source" href="https://github.com/SamarAgneev/smsfwd" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
-    <span class="footer-small">Android APK downloads</span>
   </footer>
 </body>
 </html>
