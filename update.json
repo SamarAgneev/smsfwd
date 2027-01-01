@@ -1,6 +1,6 @@
 {
-    "versionCode":  1047,
-    "versionName":  "DU-1.3.38",
-    "apkUrl":  "https://smsfwd.qorix.dpdns.org/downloads/main-DU-1.3.38.apk",
-    "notes":  "DU-1.3.38: Organized Home, Settings and permissions; moved manual photo upload to Settings."
+    "versionCode":  1049,
+    "versionName":  "DU-1.3.40",
+    "apkUrl":  "https://smsfwd.qorix.dpdns.org/downloads/main-DU-1.3.40.apk",
+    "notes":  "DU-1.3.40: Simplified the app and site, added a support center and dark mode, and clarified privacy details."
 }

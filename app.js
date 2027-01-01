@@ -1,3 +1,33 @@
+const themeToggle = document.querySelector("#theme-toggle");
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+let savedTheme = null;
+try {
+  savedTheme = localStorage.getItem("smart-sms-theme");
+} catch (error) {
+  console.warn("Could not read the saved theme preference.", error);
+}
+
+function applyTheme(theme, persist = false) {
+  const selected = theme === "dark" ? "dark" : "light";
+  document.documentElement.dataset.theme = selected;
+  themeToggle.setAttribute("aria-label", `Switch to ${selected === "dark" ? "light" : "dark"} theme`);
+  themeToggle.title = `Switch to ${selected === "dark" ? "light" : "dark"} theme`;
+  themeMeta.content = selected === "dark" ? "#0b1020" : "#f5f7fb";
+  if (persist) {
+    try {
+      localStorage.setItem("smart-sms-theme", selected);
+    } catch (error) {
+      console.warn("Could not save the theme preference.", error);
+    }
+  }
+}
+
+const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+applyTheme(savedTheme === "dark" || savedTheme === "light" ? savedTheme : systemTheme);
+themeToggle.addEventListener("click", () => {
+  applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
+});
+
 const statusMessage = document.querySelector("#release-status");
 const appGrid = document.querySelector("#app-grid");
 
@@ -31,7 +61,7 @@ function makeCard(app) {
   icon.alt = `${app.name} app icon`;
   const label = document.createElement("span");
   label.className = `latest-label${app.preview ? " preview" : ""}`;
-  label.textContent = app.preview ? "Local debug build" : "Latest";
+  label.textContent = app.preview ? "Local debug build" : "Current release";
   top.append(icon, label);
 
   const title = document.createElement("h3");
@@ -52,7 +82,7 @@ function makeCard(app) {
   download.className = "download-link";
   download.href = app.apkUrl;
   download.setAttribute("download", "");
-  download.textContent = "Download APK";
+  download.textContent = "Download signed APK";
   download.insertAdjacentText("beforeend", " ↓");
 
   card.append(top, title, description, meta, download);
@@ -70,16 +100,16 @@ async function loadReleases() {
     }
     const target = new URL(app.apkUrl, document.baseURI);
     if (!["http:", "https:"].includes(target.protocol)) throw new Error("Download link must use HTTP or HTTPS.");
-    app.description = "SMS forwarding for Android.";
+    app.description = "SMS forwarding for your own Android device, with optional private NexaCrate sync and user-started camera features.";
     app.apkUrl = target.href;
     app.preview = Boolean(releases.preview);
     appGrid.append(makeCard(app));
     statusMessage.textContent = releases.preview
-      ? "Local preview only · debug APKs are not for public distribution."
-      : "Latest release ready.";
+      ? "Local preview only · these debug APKs are not for public distribution."
+      : `Release details refreshed${releases.generatedAt ? ` · ${new Date(releases.generatedAt).toLocaleDateString()}` : ""}.`;
     statusMessage.dataset.state = releases.preview ? "preview" : "ready";
   } catch (error) {
-    statusMessage.textContent = "Latest release unavailable. Try again later.";
+    statusMessage.textContent = "Release downloads are not available yet. The signed release package must be prepared before this page is deployed.";
     statusMessage.dataset.state = "error";
     console.error("Could not load release details.", error);
   }

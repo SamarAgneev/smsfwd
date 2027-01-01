@@ -15,8 +15,10 @@ The previous Pages URL aliases `https://samaragneev.github.io/smsfwd-hub/` and `
 - Smart SMS Forwarder downloads: <https://smsfwd.qorix.dpdns.org/>
 - App update feed: <https://smsfwd.qorix.dpdns.org/update.json>
 - NexaCrate photo gallery: <https://nexacrate.qorix.dpdns.org/>
+- NexaCrate support center: <https://nexacrate.qorix.dpdns.org/support.html>
+- NexaCrate shared-account and Worker setup: [cloudflare-nexacrate README](../cloudflare-nexacrate/README.md)
 
-Manual photo uploads are available in **Settings → Automatic photo uploads → Choose a photo to upload**. Automatic library sync can be enabled or disabled in the same Settings section. This repository hosts the download site and public release files; it does not contain the Android application source.
+Manual photo uploads are available in **Settings → Automatic photo uploads → Choose a photo to upload**. Automatic library sync can be enabled or disabled in the same Settings section. The Android application source is maintained in the project workspace; the GitHub Pages repository contains the public download site and release files only.
 
 ## Create a local preview
 
