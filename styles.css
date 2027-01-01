@@ -195,7 +195,7 @@ h2 { margin: 0; font-size: clamp(28px, 3.4vw, 38px); line-height: 1.16; letter-s
 .release-status[data-state="error"] { color: #a33535; }
 .release-status[data-state="ready"] { color: #17634c; }
 .release-status[data-state="preview"] { color: #87600d; }
-.app-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.app-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
 .app-card { padding: clamp(20px, 3vw, 28px); border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: 0 12px 35px #17203308; }
 .app-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .app-icon { display: block; width: 48px; height: 48px; border-radius: 13px; }
@@ -244,6 +244,7 @@ h2 { margin: 0; font-size: clamp(28px, 3.4vw, 38px); line-height: 1.16; letter-s
   .section-heading { display: block; }
   .section-subtitle { margin-top: 10px; }
   .feature-grid, .privacy-grid, .step-grid { grid-template-columns: 1fr; }
+  .app-grid { grid-template-columns: minmax(0, 1fr); }
   .feature-card, .privacy-card, .step { min-height: 0; }
   .feature-card h3 { margin-top: 13px; }
   .support-section { padding: 64px 0 56px; }

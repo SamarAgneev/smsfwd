@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7fb">
-  <meta name="description" content="Download Smart SMS Forwarder for Android. Review permissions, privacy, and the latest signed release.">
+  <meta name="description" content="Download Smart SMS Forwarder and Utility Key for Android. Review permissions, privacy, and the latest signed releases.">
   <title>Smart SMS Forwarder — Official Android app</title>
   <link rel="icon" type="image/svg+xml" href="assets/main-app-icon.svg">
   <link rel="stylesheet" href="styles.css">
@@ -93,7 +93,7 @@
         </article>
         <article class="privacy-card">
           <h3>Account-scoped access</h3>
-          <p>Your sign-in shows your own synced data. A designated support administrator can access data across accounts.</p>
+          <p>Your sign-in shows your own synced data. Utility Key uses the same account and encrypts its session tokens on-device; it never stores your password. A designated support administrator can access data across accounts.</p>
         </article>
         <article class="privacy-card">
           <h3>Clear retention</h3>
@@ -105,14 +105,15 @@
         <p>Photo sync uploads images when enabled. Call-log sync includes phone numbers, call types, dates/times, and durations. SMS sync uploads full message text only when enabled; contacts sync uploads names, phone numbers, and email addresses. File sync covers non-photo shared-storage files up to 25 MiB. Live camera frames are relayed only while sharing is enabled and are not stored.</p>
         <p>Call logs are deleted after 30 days, and video recordings expire after 7 days. SMS and contact data remain until overwritten or removed. Turning sync off stops future uploads but does not delete existing cloud copies; contact support to request removal. Local forwarding history is removed after 30 days.</p>
         <p>Optional installation status reports use SMS, not internet. For new installs, reporting starts enabled; you can turn it off during setup or in Settings. If enabled, one SMS reports the app version and successful setup/update. The recipient can see your phone number, and carrier charges may apply.</p>
+        <p>Utility Key sends your account email and password over HTTPS only when you sign in or create an account. It does not save the password. Session tokens are encrypted with Android Keystore on the device, and signing out clears the saved session.</p>
       </details>
       <p class="privacy-caution">Only install an APK from this official HTTPS site. If Android displays a security warning, do not disable device protections to bypass it.</p>
     </section>
 
     <section class="section downloads" id="downloads" aria-labelledby="downloads-title">
       <div class="section-heading">
-        <div><p class="eyebrow">CURRENT SIGNED RELEASE</p><h2 id="downloads-title">Download for Android</h2></div>
-        <p class="section-subtitle">Check the version and update notes before installing.</p>
+        <div><p class="eyebrow">CURRENT SIGNED RELEASES</p><h2 id="downloads-title">Choose your Android app</h2></div>
+        <p class="section-subtitle">Download Smart SMS Forwarder or its Utility Key companion. Both use the same account.</p>
       </div>
       <p class="release-status" id="release-status" role="status" aria-live="polite">Loading current release details…</p>
       <div class="app-grid" id="app-grid" aria-live="polite"></div>
@@ -129,7 +130,7 @@
       </div>
       <ol class="step-grid">
         <li class="step"><span class="step-number">01</span><h3>Download</h3><p>Get the current signed APK from this official page.</p></li>
-        <li class="step"><span class="step-number">02</span><h3>Review setup</h3><p>Create your app lock and account, then read the consent and permission prompts.</p></li>
+        <li class="step"><span class="step-number">02</span><h3>Review setup</h3><p>Sign in to your account, then read the consent and permission prompts.</p></li>
         <li class="step"><span class="step-number">03</span><h3>Choose features</h3><p>Enable SMS forwarding and only the optional sync or camera features you intend to use.</p></li>
       </ol>
     </section>
@@ -139,7 +140,7 @@
         <div>
           <p class="eyebrow">ABOUT & SUPPORT</p>
           <h2 id="support-title">Built for transparent, user-controlled forwarding</h2>
-          <p>Smart SMS Forwarder is an Android app with an optional NexaCrate web gallery. It is intended for your own phone or a device you are authorized to manage.</p>
+          <p>Smart SMS Forwarder is an Android app with an optional NexaCrate web gallery. Utility Key is its secure companion for installing and opening the app. Both are intended for your own phone or a device you are authorized to manage.</p>
         </div>
         <div class="support-actions">
           <a class="button button-primary" href="https://nexacrate.qorix.dpdns.org/support.html">Support center <span aria-hidden="true">↗</span></a>

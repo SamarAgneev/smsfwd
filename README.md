@@ -1,6 +1,6 @@
 # Smart SMS Forwarder download site
 
-The site is static and has no third-party runtime dependencies. It displays the Main app APK version from `releases.json`; the Android app update checker consumes the separate `update.json`.
+The site is static and has no third-party runtime dependencies. It displays the Main and Utility Key APKs from `releases.json`; the Main app update checker consumes the separate Main-only `update.json`.
 
 ## Existing public site
 
@@ -12,7 +12,7 @@ The previous Pages URL aliases `https://samaragneev.github.io/smsfwd-hub/` and `
 
 ## Public app and service links
 
-- Smart SMS Forwarder downloads: <https://smsfwd.qorix.dpdns.org/>
+- Smart SMS Forwarder and Utility Key downloads: <https://smsfwd.qorix.dpdns.org/>
 - App update feed: <https://smsfwd.qorix.dpdns.org/update.json>
 - NexaCrate photo gallery: <https://nexacrate.qorix.dpdns.org/>
 - NexaCrate support center: <https://nexacrate.qorix.dpdns.org/support.html>
@@ -22,7 +22,7 @@ Manual photo uploads are available in **Settings → Automatic photo uploads →
 
 ## Create a local preview
 
-Run `.\website\Build-LocalPreview.ps1` to build both debug APKs and copy them with the site into `website\local-preview`. To serve that folder on the same PC, run:
+Run `.\website\Build-LocalPreview.ps1` to build both debug APKs and copy both download cards, APKs, and icons into `website\local-preview`. To serve that folder on the same PC, run:
 
 ```powershell
 python -m http.server 8765 --bind 127.0.0.1 --directory .\website\local-preview
@@ -42,12 +42,12 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\website\Build-ReleaseS
 
 The bypass applies only to this PowerShell process and does not change the machine execution policy. If signing values are not already set in the process, the script prompts for the keystore path and alias and reads both passwords without echoing them. It temporarily passes those values to Gradle, then clears the prompted environment values.
 
-The script runs the unit tests, builds the signed Main APK and the Utility Key app (which embeds the matching Main APK), and stages a website bundle under `website\dist`. Only the Main app is listed or distributed on the website. It creates:
+The script runs the unit tests, builds the signed Main APK and Utility Key (which embeds the matching Main APK), and stages a website bundle under `website\dist`. The website lists both signed APKs. It creates:
 
 - `index.html`, `styles.css`, and `app.js` for the one-page download site
-- `releases.json` for the Main app download card
+- `releases.json` for the Main and Utility Key download cards
 - `update.json` in the exact format expected by the Main app's update checker
-- The version-named Main APK in `downloads`
+- The version-named Main and Utility Key APKs in `downloads`
 
 The build script does not upload files. For this configured GitHub Pages site, publish the signed bundle with:
 
@@ -55,14 +55,14 @@ The build script does not upload files. For this configured GitHub Pages site, p
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\website\Release-And-Publish.ps1
 ```
 
-The release script securely prompts for any missing keystore details, builds/tests both signed APKs, and stages `website\dist`. The publisher validates the Main release metadata, HTTPS APK URL, APK signature, CNAME, and clean Pages worktree before removing old Utility Key downloads and committing the website, Main app icon, update feed, and Main APK to `main`. Then verify `https://smsfwd.qorix.dpdns.org/update.json`. The Main app defaults to this feed; Android still requires the user to confirm installation.
+The release script securely prompts for any missing keystore details, builds/tests both signed APKs, and stages `website\dist`. The publisher validates both APKs, the HTTPS download URLs, shared release signing certificate, CNAME, and clean Pages worktree before committing the website, both app icons, update feed, and both APKs to `main`. The Key card is a direct download; `update.json` remains Main-only so the Main app updater never offers Utility Key as a Main app update. Then verify `https://smsfwd.qorix.dpdns.org/update.json` and both download cards. Android still requires the user to confirm APK installation.
 
 To build and inspect a signed bundle without publishing, add `-BuildOnly` to `Release-And-Publish.ps1`. The first production-signed installation replaces the prior debug-signed app; uninstalling the debug version may remove its local settings/history, so record anything needed first.
 
 ## Important release limitations
 
 - The GitHub Pages site/repository is configured. Releases are published when you run the combined script; this is not an automatic build on every source change.
-- App-lock credentials are now set per device; the APK contains only the password-verification implementation, not a fixed app password.
+- Utility Key signs in with the same Firebase email/password account as Smart SMS Forwarder. It does not save the raw password; its session tokens are encrypted using Android Keystore and are removed on sign-out.
 - No production keystore or signing secret is stored in this project.
 - The previous APKs are debug-signed. A production signing key will not update them in place; migrate/reinstall existing debug installations before receiving production-signed updates. Uninstalling can erase local app data; export or record anything important first.
 - Website and feed versions update when the release script is run and the resulting bundle is uploaded. Automatic remote deployment requires separately configuring a trusted host and release pipeline.
