@@ -99,6 +99,7 @@ async function loadReleases() {
       ["main", releases.main, "SMS forwarding for your own Android device, with optional private NexaCrate sync and user-started camera features."],
       ["key", releases.key, "A secure companion for installing and opening Smart SMS Forwarder. Sign in with the same account; the password is never stored."]
     ];
+    const currentProducts = [];
     for (const [product, app, description] of products) {
       if (!app || !app.name || !app.versionName || !Number.isInteger(app.versionCode) || app.versionCode < 1 || !app.apkUrl) {
         if (product === "key" && !app) continue;
@@ -109,14 +110,16 @@ async function loadReleases() {
       app.description = description;
       app.apkUrl = target.href;
       app.preview = Boolean(releases.preview);
-      appGrid.append(makeCard(app, product));
+      currentProducts.push([app, product]);
     }
+    appGrid.replaceChildren();
+    for (const [app, product] of currentProducts) appGrid.append(makeCard(app, product));
     statusMessage.textContent = releases.preview
       ? "Local preview only · these debug APKs are not for public distribution."
       : `Release details refreshed${releases.generatedAt ? ` · ${new Date(releases.generatedAt).toLocaleDateString()}` : ""}.`;
     statusMessage.dataset.state = releases.preview ? "preview" : "ready";
   } catch (error) {
-    statusMessage.textContent = "Release downloads are not available yet. The signed release package must be prepared before this page is deployed.";
+    statusMessage.textContent = "Live release details could not be loaded. Use the signed download links shown below.";
     statusMessage.dataset.state = "error";
     console.error("Could not load release details.", error);
   }
